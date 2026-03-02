@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Registration Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vemana Event Registration</h1>
+            <p class="subtitle">Register for exciting events happening on our campus</p>
+        </header>
+
+        <div class="search-section">
+            <label for="eventSearch">Search Event by ID:</label>
+            <input 
+                type="text" 
+                id="eventSearch" 
+                placeholder="Enter event ID (e.g., 1, 2, 3...)"
+                autocomplete="off"
+            >
+            <button id="searchBtn" class="btn btn-primary">Search</button>
+            <button id="clearSearchBtn" class="btn btn-secondary">Clear</button>
+        </div>
+
+        <div class="main-content">
+            <section class="events-section">
+                <h2>Available Events</h2>
+                <div id="eventsList" class="events-grid">
+                    <!-- Events will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <section class="registration-section" id="registrationSection" style="display: none;">
+                <h2>Event Registration</h2>
+                <div class="selected-event-info" id="selectedEventInfo"></div>
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="studentName" 
+                            name="studentName" 
+                            required
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="studentEmail" 
+                        required
+                            placeholder="your.email@college.edu"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <lab    name="studentEmail" 
+                            el for="studentId">Student ID *</label>
+                        <input 
+                            type="text" 
+                            id="studentId" 
+                            name="studentId" 
+                            required
+                            placeholder="Enter your student ID"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input 
+                            type="tel" 
+                            id="phoneNumber" 
+                            name="phoneNumber" 
+                            required
+                            placeholder="(123) 456-7890"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department">
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Engineering">AIML</option>
+                            <option value="Business">IS</option>
+                            <option value="Arts">ECE</option>
+                            <option value="Science"> data Science</option>
+                            <option value="Other">Otherss</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study</label>
+                        <select id="year" name="year">
+                            <option value="">Select Year</option>
+                            <option value="1st">1st</option>
+                            <option value="2nd">2nd</option>
+                            <option value="3rd">3rd</option>
+                            <option value="4th">4th</option>
+                            <option value="Graduate">Graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea 
+                            id="notes" 
+                            name="notes" 
+                            rows="3"
+                            placeholder="Any special requirements or notes..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Registration</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="registrations-section">
+            <div class="registrations-header">
+                <h2>Registrations</h2>
+                <button id="exportBtn" class="btn btn-success" disabled>Export to CSV</button>
+            </div>
+            <div id="registrationsList" class="registrations-list">
+                <p class="empty-message">No registrations yet. Register for an event to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
